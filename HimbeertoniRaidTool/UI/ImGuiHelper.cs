@@ -228,6 +228,6 @@ public static class StringExtensions
         {
             return string.Empty;
         }
-        return $"{char.ToUpper(input[0])}{input[1..]}";
+        return $"{char.ToUpperInvariant(input[0])}{input[1..]}";
     }
 }

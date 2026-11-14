@@ -161,7 +161,7 @@ internal sealed class EtroConnector : WebConnector, IReadOnlyGearConnector
                     FillRelicItem(relic, GearSetSlot.MainHand);
                     break;
                 default:
-                    Logger.Error(string.Format(GeneralLoc.EtroConnector_GetGearSet_RelicError, slot));
+                    Logger.Error("Cannot handle relic item for slot: {Slot}", slot);
                     break;
             }
         }
@@ -204,15 +204,18 @@ internal sealed class EtroConnector : WebConnector, IReadOnlyGearConnector
                                                .Where(set => set.ManagedBy == GearSetManager.Etro))
         {
             totalCount++;
-            if (gearSet.IsEmpty || gearSet.LastExternalFetchDate < oldestValid && updateAll)
+            if (!gearSet.IsEmpty && (gearSet.LastExternalFetchDate >= oldestValid || !updateAll)) continue;
+            var message = UpdateGearSet(gearSet);
+            switch (message.MessageType)
             {
-                var message = UpdateGearSet(gearSet);
-                if (message.MessageType is HrtUiMessageType.Error or HrtUiMessageType.Failure)
-                    Logger.Error(message.Message);
-                if (message.MessageType is HrtUiMessageType.Warning)
-                    Logger.Warning(message.Message);
-                updateCount++;
+                case HrtUiMessageType.Error or HrtUiMessageType.Failure:
+                    Logger.Error("{Message}", message.Message);
+                    break;
+                case HrtUiMessageType.Warning:
+                    Logger.Warning("{Message}", message.Message);
+                    break;
             }
+            updateCount++;
         }
 
         return new HrtUiMessage(

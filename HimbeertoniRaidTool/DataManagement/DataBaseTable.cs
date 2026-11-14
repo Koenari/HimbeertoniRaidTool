@@ -49,7 +49,7 @@ internal abstract class DataBaseTable<T>(IIdProvider idProvider, IEnumerable<Jso
 
     public virtual bool Load(JsonSerializerSettings settings, string serializedData)
     {
-        List<JsonConverter> savedConverters = [..settings.Converters];
+        List<JsonConverter> savedConverters = [.. settings.Converters];
         foreach (var jsonConverter in _refConverters)
         {
             settings.Converters.Add(jsonConverter);
@@ -101,14 +101,14 @@ internal abstract class DataBaseTable<T>(IIdProvider idProvider, IEnumerable<Jso
     }
     public void RemoveUnused(HashSet<HrtId> referencedIds)
     {
-        Logger.Debug("Begin pruning of {Name} database.", typeof(T).Name);
+        Logger.Debug("Begin pruning of {Name} database", typeof(T).Name);
         IEnumerable<HrtId> keyList = new List<HrtId>(Data.Keys);
         foreach (var id in keyList.Where(id => !referencedIds.Contains(id)))
         {
             Data.Remove(id);
             Logger.Information("Removed {HrtId} from {Name} database", id, typeof(T).Name);
         }
-        Logger.Debug("Finished pruning of {Name} database.", typeof(T).Name);
+        Logger.Debug("Finished pruning of {Name} database", typeof(T).Name);
     }
     public bool Contains(HrtId hrtId) => Data.ContainsKey(hrtId);
     public IEnumerable<T> GetValues() => Data.Values;
@@ -119,7 +119,7 @@ internal abstract class DataBaseTable<T>(IIdProvider idProvider, IEnumerable<Jso
     public abstract HrtWindow GetSearchWindow(IUiSystem uiSystem, Action<T> onSelect, Action? onCancel = null);
     public string Serialize(JsonSerializerSettings settings)
     {
-        List<JsonConverter> savedConverters = [..settings.Converters];
+        List<JsonConverter> savedConverters = [.. settings.Converters];
         foreach (var jsonConverter in _refConverters)
         {
             settings.Converters.Add(jsonConverter);

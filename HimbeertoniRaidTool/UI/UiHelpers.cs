@@ -312,7 +312,7 @@ public class UiHelpers(IUiSystem uiSystem, ConfigurationManager configurationMan
         return;
         string ToName(Character character)
         {
-            return character.ToString(nameFormat, null);
+            return character.ToString(nameFormat, CultureInfo.InvariantCulture);
         }
     }
     internal static void DrawClassCombo(string id, Character character, float width = 110)

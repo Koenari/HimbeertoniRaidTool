@@ -109,8 +109,7 @@ internal class LodestoneConnector : NetStoneBase
                 var itemEntry = GetItemByName(gearPiece.ItemName, out isHq);
                 if (itemEntry == null)
                 {
-                    Logger.Warning(
-                        "Tried parsing the item <{GearPieceItemName}> but found nothing.", gearPiece.ItemName);
+                    Logger.Warning("No item found for name: {GearPieceItemName}", gearPiece.ItemName);
                     classToChange.CurGear[slot] = new GearItem();
                     return;
                 }
@@ -278,7 +277,7 @@ internal class NetStoneBase : IDisposable
                 });
                 var characterEntry = netStoneResponse?.Results.FirstOrDefault(res => res.Name == c.Name);
                 if (!int.TryParse(characterEntry?.Id, out c.LodestoneId))
-                    Logger.Warning("Tried parsing LodestoneID but failed.");
+                    Logger.Warning("Failed parsing LodestoneID");
                 foundCharacter = characterEntry?.GetCharacter().Result;
             }
             else
@@ -294,7 +293,7 @@ internal class NetStoneBase : IDisposable
         }
         catch (Exception e)
         {
-            Logger.Error(e.Message);
+            Logger.Error(e, "Error while fetching character from Lodestone");
             return null;
         }
         finally

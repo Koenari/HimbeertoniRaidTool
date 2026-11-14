@@ -211,7 +211,7 @@ public class HrtDataManager
             }
             catch (JsonSerializationException e)
             {
-                _parent._logger.Error(e, "Could not load {Type} data.", typeof(TEntry));
+                _parent._logger.Error(e, "Could not load {Type} data", typeof(TEntry));
                 LoadEmpty();
                 return false;
             }

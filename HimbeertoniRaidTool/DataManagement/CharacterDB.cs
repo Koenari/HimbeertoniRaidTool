@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System.Globalization;
+using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
@@ -133,7 +134,8 @@ internal class CharacterDb(
             {
                 ImGui.TableNextColumn();
                 if (ImGuiHelper.Button(FontAwesomeIcon.Check, $"{character.LocalId}",
-                                       string.Format(GeneralLoc.SearchWindow_btn_tt_SelectEnty, Character.DataTypeName,
+                                       string.Format(CultureInfo.InvariantCulture,
+                                                     GeneralLoc.SearchWindow_btn_tt_SelectEnty, Character.DataTypeName,
                                                      character)))
                 {
                     Selected = character;

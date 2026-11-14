@@ -153,7 +153,7 @@ internal class LootMasterConfiguration : ModuleConfiguration<LootMasterConfigura
 
         public void Save()
         {
-            _dataCopy.LootRuling.RuleSet = [.._lootList.List];
+            _dataCopy.LootRuling.RuleSet = [.. _lootList.List];
             _config.Data = _dataCopy;
         }
     }
@@ -259,7 +259,7 @@ internal class LootMasterConfiguration : ModuleConfiguration<LootMasterConfigura
             string[] split = input.Replace("}{", "} {").Split(' ');
             foreach (string item in split)
             {
-                switch (item.ToLower())
+                switch (item.ToLowerInvariant())
                 {
                     case "{ilvl}":
                         result.Add("{0}");

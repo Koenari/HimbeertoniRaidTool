@@ -218,12 +218,6 @@
   <data name="SelectMateriaUi_Title">
     <value>Materia auswählen</value>
   </data>
-  <data name="SortableList_btn_tt_moveUp">
-    <value>Nach oben</value>
-  </data>
-  <data name="SortableList_btn_tt_moveDown">
-    <value>Nach unten</value>
-  </data>
   <data name="CommonTerms_itemLvl_abbrev">
     <value>G.-St.</value>
   </data>

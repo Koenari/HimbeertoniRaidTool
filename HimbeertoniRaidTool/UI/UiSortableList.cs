@@ -29,7 +29,7 @@ public class UiSortableList<T> where T : IDrawable, IHrtDataType
     public IReadOnlyList<T> List => _currentList;
 
     /// <summary>
-    ///     Draws Ui for Editing this list using ImGui. Should be called inside of an ImGui Frame.
+    ///     Draws Ui for Editing this list using ImGui. Should be called inside an ImGui Frame.
     /// </summary>
     public bool Draw()
     {
@@ -106,5 +106,5 @@ public class UiSortableList<T> where T : IDrawable, IHrtDataType
 
 public interface IDrawable
 {
-    public void Draw();
+    void Draw();
 }

@@ -99,7 +99,7 @@ internal abstract class WebConnector
         }
         catch (Exception e) when (e is HttpRequestException or UriFormatException or TaskCanceledException)
         {
-            Logger.Error(e.Message);
+            Logger.Error(e, "");
             return null;
         }
         finally

@@ -128,10 +128,10 @@ internal class PlannerModule : IHrtModule<PlannerModule, PlannerModuleConfig>
         switch (message.MessageType)
         {
             case HrtUiMessageType.Error or HrtUiMessageType.Failure:
-                Services.Logger.Error(message.Message);
+                Services.Logger.Error("{Message}", message.Message);
                 break;
             default:
-                Services.Logger.Information(message.Message);
+                Services.Logger.Information("{Message}", message.Message);
                 break;
         }
     }

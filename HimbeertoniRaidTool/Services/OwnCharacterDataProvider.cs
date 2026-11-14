@@ -88,7 +88,7 @@ internal class OwnCharacterDataProvider : IDisposable
     private unsafe void UpdateWallet()
     {
         if (_curChar == null) return;
-        _logger.Debug("UpdateWallet for {charName}", _curChar.Name);
+        _logger.Debug("UpdateWallet for {CharName}", _curChar.Name);
         var container = InventoryManager.Instance()->GetInventoryContainer(InventoryType.Currency);
         for (int i = 0; i < container->Size; i++)
         {

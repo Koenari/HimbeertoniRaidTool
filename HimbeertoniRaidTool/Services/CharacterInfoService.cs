@@ -25,7 +25,7 @@ public unsafe class CharacterInfoService(IObjectTable objectTable, IPartyList pa
                 partyMember.EntityId == character.EntityId
              || partyMember.Name.Equals(character.Name) && partyMember.World.RowId == character.CurrentWorld.RowId;
             if (found)
-                return (ulong)partyMember.ContentId;
+                return partyMember.ContentId;
         }
 
         if (_partyInfo == null)

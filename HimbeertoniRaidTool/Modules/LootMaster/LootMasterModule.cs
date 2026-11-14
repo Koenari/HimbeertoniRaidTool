@@ -72,7 +72,7 @@ internal sealed class LootMasterModule : IHrtModule<LootMasterModule, LootMaster
             ShouldExposeAltsToDalamud = true,
             AdditionalArgumentHelp =
             [
-                new ValueTuple<string, string>("toggle", LootmasterLoc.command_toggle_helpText),
+                ("toggle", LootmasterLoc.command_toggle_helpText),
             ],
         },
 
@@ -141,32 +141,34 @@ internal sealed class LootMasterModule : IHrtModule<LootMasterModule, LootMaster
         if (target is IPlayerCharacter character)
             FillPlayer(player, character);
     }
-    private bool FillPlayer(Player player, IPlayerCharacter? source, bool useSelf = false)
+    private void FillPlayer(Player player, IPlayerCharacter? source, bool useSelf = false)
     {
         var selfInfo = Services.PlayerState;
         string playerName;
         if (useSelf)
         {
-            if (!selfInfo.IsLoaded) return false;
+            if (!selfInfo.IsLoaded)
+                return;
             playerName = selfInfo.CharacterName;
         }
         else
         {
-            if (source == null) return false;
+            if (source == null)
+                return;
             playerName = source.Name.TextValue;
         }
         playerName = playerName.Split(' ')[0];
-        if (player.LocalId.IsEmpty && !Services.HrtDataManager.GetTable<Player>().TryAdd(player)) return false;
+        if (player.LocalId.IsEmpty && !Services.HrtDataManager.GetTable<Player>().TryAdd(player))
+            return;
         if (player.NickName.IsNullOrEmpty())
             player.NickName = playerName;
         var c = new Character();
-        bool result = FillCharacter(ref c, source, useSelf);
+        FillCharacter(ref c, source, useSelf);
         player.MainChar = c;
-        return result;
     }
 
 
-    private bool FillCharacter(ref Character destination, IPlayerCharacter? source, bool useSelf = false)
+    private void FillCharacter(ref Character destination, IPlayerCharacter? source, bool useSelf = false)
     {
         string characterName;
         uint homeWorldId;
@@ -175,7 +177,8 @@ internal sealed class LootMasterModule : IHrtModule<LootMasterModule, LootMaster
         int level;
         if (useSelf)
         {
-            if (!Services.PlayerState.IsLoaded) return false;
+            if (!Services.PlayerState.IsLoaded)
+                return;
             characterName = Services.PlayerState.CharacterName;
             homeWorldId = Services.PlayerState.HomeWorld.RowId;
             charId = Character.CalcCharId(Services.PlayerState.ContentId);
@@ -184,7 +187,8 @@ internal sealed class LootMasterModule : IHrtModule<LootMasterModule, LootMaster
         }
         else
         {
-            if (source is null) return false;
+            if (source is null)
+                return;
             characterName = source.Name.TextValue;
             homeWorldId = source.HomeWorld.RowId;
             charId = Character.CalcCharId(Services.CharacterInfoService.GetContentId(source));
@@ -203,10 +207,12 @@ internal sealed class LootMasterModule : IHrtModule<LootMasterModule, LootMaster
             destination.HomeWorldId = homeWorldId;
             destination.Name = characterName;
             destination.CharId = charId;
-            if (!Services.HrtDataManager.GetTable<Character>().TryAdd(destination)) return false;
+            if (!Services.HrtDataManager.GetTable<Character>().TryAdd(destination))
+                return;
         }
         Services.Logger.Debug("Found job: {CurJob}", curJob);
-        if (!curJob.IsCombatJob()) return true;
+        if (!curJob.IsCombatJob())
+            return;
         bool isNewJob = destination[curJob] is null;
         var curClass = destination[curJob] ?? destination.AddClass(curJob);
         if (isNewJob)
@@ -226,7 +232,6 @@ internal sealed class LootMasterModule : IHrtModule<LootMasterModule, LootMaster
             gearDb.TryAdd(curClass.CurGear);
         }
         Services.HrtDataManager.Save();
-        return true;
     }
     internal void AddGroup(RaidGroup group) => AddGroup(group, false);
 
@@ -328,7 +333,7 @@ internal sealed class LootMasterModule : IHrtModule<LootMasterModule, LootMaster
             var p = group[pos];
             p.NickName = pm.Name.TextValue.Split(' ')[0];
             if (!Services.HrtDataManager.GetTable<Character>().Search(
-                    CharacterDb.GetStandardPredicate(Character.CalcCharId((ulong)pm.ContentId), pm.World.RowId,
+                    CharacterDb.GetStandardPredicate(Character.CalcCharId(pm.ContentId), pm.World.RowId,
                                                      pm.Name.TextValue), out var character))
             {
                 character = new Character(pm.Name.TextValue, pm.World.Value.RowId);

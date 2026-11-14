@@ -52,13 +52,13 @@ public static class LoggerExtensions
         switch (logEvent.MessageType)
         {
             case HrtUiMessageType.Error or HrtUiMessageType.Failure:
-                logger.Error(logEvent.Message);
+                logger.Error("{Message}", logEvent.Message);
                 break;
             case HrtUiMessageType.Warning or HrtUiMessageType.Important:
-                logger.Warning(logEvent.Message);
+                logger.Warning("{Message}", logEvent.Message);
                 break;
             case HrtUiMessageType.Info or HrtUiMessageType.Success:
-                logger.Information(logEvent.Message);
+                logger.Information("{Message}", logEvent.Message);
                 break;
         }
     }
