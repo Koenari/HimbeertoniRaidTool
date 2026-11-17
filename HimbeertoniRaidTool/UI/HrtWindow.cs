@@ -121,6 +121,23 @@ public readonly struct HrtUiMessage(string msg, HrtUiMessageType msgType = HrtUi
 {
     public readonly string Message = msg;
     public readonly HrtUiMessageType MessageType = msgType;
+
+    public TimeSpan MessageTime => MessageType switch
+    {
+        HrtUiMessageType.Info                                => TimeSpan.FromSeconds(3),
+        HrtUiMessageType.Success or HrtUiMessageType.Warning => TimeSpan.FromSeconds(5),
+        _                                                    => TimeSpan.FromSeconds(10),
+    };
+
+    public Vector4 Color => MessageType switch
+    {
+        HrtUiMessageType.Error or HrtUiMessageType.Failure => Colors.TextRed,
+        HrtUiMessageType.Success                           => Colors.TextGreen,
+        HrtUiMessageType.Warning                           => Colors.TextYellow,
+        HrtUiMessageType.Important                         => Colors.TextSoftRed,
+        _                                                  => Colors.TextWhite,
+    };
+
     public static HrtUiMessage Empty => new("", HrtUiMessageType.Discard);
 }
 

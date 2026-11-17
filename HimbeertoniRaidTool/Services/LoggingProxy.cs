@@ -57,7 +57,7 @@ public static class LoggerExtensions
             case HrtUiMessageType.Warning or HrtUiMessageType.Important:
                 logger.Warning("{Message}", logEvent.Message);
                 break;
-            case HrtUiMessageType.Info or HrtUiMessageType.Success:
+            default:
                 logger.Information("{Message}", logEvent.Message);
                 break;
         }

@@ -48,33 +48,18 @@ internal class LootmasterUi : HrtWindow
     private Vector2 _buttonSize => field * ScaleFactor;
     private Vector2 _buttonSizeVertical => field * ScaleFactor;
 
-    private static TimeSpan MessageTimeByMessageType(HrtUiMessageType type) => type switch
-    {
-        HrtUiMessageType.Info                                => TimeSpan.FromSeconds(3),
-        HrtUiMessageType.Success or HrtUiMessageType.Warning => TimeSpan.FromSeconds(5),
-        _                                                    => TimeSpan.FromSeconds(10),
-    };
 
-    private void DrawUiMessages()
+
+    private HrtUiMessage? GetCurrentUiMessage()
     {
-        if (_currentMessage.HasValue &&
-            _currentMessage.Value.time + MessageTimeByMessageType(_currentMessage.Value.message.MessageType) <
-            DateTime.Now)
+        if (_currentMessage.HasValue
+         && _currentMessage.Value.time + _currentMessage.Value.message.MessageTime < DateTime.Now)
             _currentMessage = null;
         while (!_currentMessage.HasValue && _messageQueue.TryDequeue(out var message))
         {
             _currentMessage = message.MessageType != HrtUiMessageType.Discard ? (message, DateTime.Now) : null;
         }
-        if (!_currentMessage.HasValue) return;
-        var color = _currentMessage.Value.message.MessageType switch
-        {
-            HrtUiMessageType.Error or HrtUiMessageType.Failure => Colors.TextRed,
-            HrtUiMessageType.Success                           => Colors.TextGreen,
-            HrtUiMessageType.Warning                           => Colors.TextYellow,
-            HrtUiMessageType.Important                         => Colors.TextSoftRed,
-            _                                                  => Colors.TextWhite,
-        };
-        ImGui.TextColored(color, _currentMessage.Value.message.Message);
+        return _currentMessage?.message;
     }
 
     private void DrawDetailedPlayer(Player p)
@@ -265,13 +250,31 @@ internal class LootmasterUi : HrtWindow
 
     public override void Draw()
     {
-        if (_curConfig.ActiveGroupIndex > _module.RaidGroups.Count - 1 || _curConfig.ActiveGroupIndex < 0)
-            _curConfig.ActiveGroupIndex = 0;
-        DrawUiMessages();
-        _module.Services.ModuleManager.DrawGlobalButtons();
 
-        ImGui.SameLine();
-        DrawLootHandlerButtons();
+
+        using (var table = ImRaii.Table("##lootmasterHeader", 2, ImGuiTableFlags.SizingStretchProp))
+        {
+            ImGui.TableNextColumn();
+            if (_curConfig.ActiveGroupIndex > _module.RaidGroups.Count - 1 || _curConfig.ActiveGroupIndex < 0)
+                _curConfig.ActiveGroupIndex = 0;
+            _module.Services.ModuleManager.DrawGlobalButtons();
+            ImGui.SameLine();
+            DrawLootHandlerButtons();
+            ImGui.TableNextColumn();
+
+            var message = GetCurrentUiMessage();
+            if (message.HasValue)
+            {
+                float posX = ImGui.GetCursorPosX() + ImGui.GetColumnWidth()
+                           - ImGui.CalcTextSize(message.Value.Message).X
+                           - ImGui.GetScrollX()
+                           - 2 * ImGui.GetStyle().ItemSpacing.X;
+                if (posX > ImGui.GetCursorPosX())
+                    ImGui.SetCursorPosX(posX);
+                ImGui.TextColored(message.Value.Color, message.Value.Message);
+            }
+        }
+
         DrawRaidGroupSwitchBar();
         if (_currentGroup.Type == GroupType.Solo)
         {

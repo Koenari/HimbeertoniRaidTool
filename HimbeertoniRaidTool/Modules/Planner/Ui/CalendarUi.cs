@@ -15,7 +15,8 @@ internal class CalendarUi : HrtWindow
     private int _inputYear;
     private bool _inputHasChanged;
     private DateTime _inputLastChanged;
-
+    private readonly Queue<HrtUiMessage> _messageQueue = new();
+    private (HrtUiMessage message, DateTime time)? _currentMessage;
     private Month _month;
 
     public DayOfWeek FirstDayOfWeek => _module.Configuration.Data.FirstDayOfWeek;
@@ -31,6 +32,18 @@ internal class CalendarUi : HrtWindow
         (Size, SizeCondition) = (ImGui.GetIO().DisplaySize / 3, ImGuiCond.FirstUseEver);
         Persistent = true;
         IsOpen = false;
+    }
+    internal void HandleMessage(HrtUiMessage message) => _messageQueue.Enqueue(message);
+    private HrtUiMessage? GetCurrentUiMessage()
+    {
+        if (_currentMessage.HasValue
+         && _currentMessage.Value.time + _currentMessage.Value.message.MessageTime < DateTime.Now)
+            _currentMessage = null;
+        while (!_currentMessage.HasValue && _messageQueue.TryDequeue(out var message))
+        {
+            _currentMessage = message.MessageType != HrtUiMessageType.Discard ? (message, DateTime.Now) : null;
+        }
+        return _currentMessage?.message;
     }
 
     public override void Draw()
@@ -64,6 +77,12 @@ internal class CalendarUi : HrtWindow
     private void DrawHeader()
     {
         _module.Services.ModuleManager.DrawGlobalButtons();
+        var message = GetCurrentUiMessage();
+        if (message is not null)
+        {
+            ImGui.SameLine();
+            ImGui.TextColored(message.Value.Color, message.Value.Message);
+        }
         if (ImGuiHelper.Button(FontAwesomeIcon.AngleLeft, "prevMonth", "Show last month"))
         {
             if (_month == Month.January)
@@ -110,8 +129,6 @@ internal class CalendarUi : HrtWindow
             _inputYear = _year = now.Year;
             _month = (Month)now.Month;
         }
-        ImGui.SameLine();
-        ImGui.SetCursorPosX(ImGui.GetCursorPosX() + ImGui.GetTextLineHeight());
         ImGui.Text(GeneralLoc.CalendarUi_txt_Active_session);
         ImGui.SameLine();
         if (_module.ActiveSession is null)

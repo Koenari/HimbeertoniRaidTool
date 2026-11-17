@@ -125,15 +125,8 @@ internal class PlannerModule : IHrtModule<PlannerModule, PlannerModuleConfig>
 
     public void HandleMessage(HrtUiMessage message)
     {
-        switch (message.MessageType)
-        {
-            case HrtUiMessageType.Error or HrtUiMessageType.Failure:
-                Services.Logger.Error("{Message}", message.Message);
-                break;
-            default:
-                Services.Logger.Information("{Message}", message.Message);
-                break;
-        }
+        Services.Logger.Write(message);
+        _calendarUi.HandleMessage(message);
     }
 
     public void Update(IFramework _)

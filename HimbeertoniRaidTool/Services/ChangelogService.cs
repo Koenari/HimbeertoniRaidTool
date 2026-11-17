@@ -58,6 +58,15 @@ public class ChangeLog
 {
     public static readonly IReadOnlyList<SingleVersionChangelog> Entries = new List<SingleVersionChangelog>
     {
+        new(new Version(1, 10, 3, 0))
+        {
+            NotableFeatures = { new ChangeLogEntry(Lodestone, "Gear updates from Lodestone are working again") },
+            MinorFeatures =
+            {
+                new ChangeLogEntry(UserInterface,
+                                   "Info messages in Windows don't shift the rest of the window anymore"),
+            },
+        },
         new(new Version(1, 10, 2, 1))
         {
             KnownIssues = { new ChangeLogEntry(Lodestone, "Gear updates from Lodestone are broken") },
