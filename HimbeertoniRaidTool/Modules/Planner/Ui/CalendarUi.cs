@@ -151,7 +151,28 @@ internal class CalendarUi : HrtWindow
             ImGui.Text($"{calendarEntry.StartTime:t} - {calendarEntry.Name}");
             ImGui.Text($"{calendarEntry.Participants.Count(e => e.InvitationStatus.WillBePresent())}"
                      + $"/{calendarEntry.Participants.Count()} Players");
+            if (ImGui.IsItemHovered())
+            {
+                ImGui.BeginTooltip();
+                foreach (var participant in calendarEntry.Participants)
+                {
+                    using var statusColor = ImRaii.PushColor(ImGuiCol.Text, participant.InvitationStatus.Color());
+                    ImGui.Text($"{participant.Character}: {participant.InvitationStatus}");
+                }
+                ImGui.EndTooltip();
+            }
             ImGui.Text($"{calendarEntry.PlannedContent.Count}/{maxInstances} Instances");
+            if (ImGui.IsItemHovered() && calendarEntry.PlannedContent.Any())
+            {
+                ImGui.BeginTooltip();
+                foreach (var content in calendarEntry.PlannedContent)
+                {
+                    using var statusColor =
+                        ImRaii.PushColor(ImGuiCol.Text, content.Killed ? Colors.TextGreen : Colors.TextWhite);
+                    ImGui.Text($"{content.Instance}: {content.Plan}");
+                }
+                ImGui.EndTooltip();
+            }
             ImGui.TableNextColumn();
             if (ImGuiHelper.EditButton(calendarEntry, calendarEntry.LocalId.ToString()))
                 _module.Services.UiSystem.EditWindows.Create(calendarEntry, null, null, DeleteEntry);

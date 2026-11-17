@@ -32,3 +32,14 @@ public static class Colors
         _                      => TextWhite,
     };
 }
+
+public static class ColorExtensions
+{
+    public static Vector4 Color(this InviteStatus inviteStatus) => inviteStatus switch
+    {
+        InviteStatus.Accepted or InviteStatus.Confirmed => Colors.TextGreen,
+        InviteStatus.Unsure                             => Colors.TextYellow,
+        InviteStatus.Declined or InviteStatus.Revoked   => Colors.TextRed,
+        _                                               => Colors.TextWhite,
+    };
+}
