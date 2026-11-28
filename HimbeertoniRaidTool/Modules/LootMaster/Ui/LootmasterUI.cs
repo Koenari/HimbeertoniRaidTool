@@ -252,7 +252,7 @@ internal class LootmasterUi : HrtWindow
     {
 
 
-        using (var table = ImRaii.Table("##lootmasterHeader", 2, ImGuiTableFlags.SizingStretchProp))
+        using (ImRaii.Table("##lootmasterHeader", 2, ImGuiTableFlags.SizingStretchProp))
         {
             ImGui.TableNextColumn();
             if (_curConfig.ActiveGroupIndex > _module.RaidGroups.Count - 1 || _curConfig.ActiveGroupIndex < 0)

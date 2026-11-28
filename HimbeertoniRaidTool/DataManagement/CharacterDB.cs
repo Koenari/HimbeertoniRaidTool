@@ -34,14 +34,8 @@ internal class CharacterDb(
         HashSet<HrtId> referencedIds = [];
         foreach (var playableClass in Data.Values.SelectMany(character => character))
         {
-            foreach (var gearSet in playableClass.GearSets.Where(set => !set.LocalId.IsEmpty))
-            {
-                referencedIds.Add(gearSet.LocalId);
-            }
-            foreach (var gearSet in playableClass.BisSets.Where(set => !set.LocalId.IsEmpty))
-            {
-                referencedIds.Add(gearSet.LocalId);
-            }
+            referencedIds.UnionWith(playableClass.GearSets.Select(set => set.LocalId).Where(id => !id.IsEmpty));
+            referencedIds.UnionWith(playableClass.BisSets.Select(set => set.LocalId).Where(id => !id.IsEmpty));
         }
         Logger.Debug("Finished calculation of referenced Ids in character database");
         return referencedIds;

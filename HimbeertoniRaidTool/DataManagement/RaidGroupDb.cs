@@ -18,7 +18,7 @@ internal class RaidGroupDb(IIdProvider idProvider, IEnumerable<JsonConverter> co
     public override HashSet<HrtId> GetReferencedIds()
     {
         HashSet<HrtId> referencedIds = [];
-        foreach (var p in from g in Data.Values from player in g select player)
+        foreach (var p in Data.Values.SelectMany(g => g))
         {
             referencedIds.Add(p.LocalId);
         }

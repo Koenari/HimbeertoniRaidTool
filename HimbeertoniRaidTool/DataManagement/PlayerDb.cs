@@ -14,7 +14,7 @@ internal class PlayerDb(IIdProvider idProvider, IEnumerable<JsonConverter> conve
 
     public override HashSet<HrtId> GetReferencedIds()
     {
-        HashSet<HrtId> referencedIds = new();
+        HashSet<HrtId> referencedIds = [];
         foreach (var character in from player in Data.Values from character in player.Characters select character)
         {
             referencedIds.Add(character.LocalId);

@@ -18,7 +18,7 @@ internal class GearDb : DataBaseTable<GearSet>
     private readonly Dictionary<string, HrtId> _etroLookup = new();
 
     internal GearDb(IIdProvider idProvider, ILogger logger) : base(
-        idProvider, Array.Empty<JsonConverter>(), logger) { }
+        idProvider, [], logger) { }
     public new bool Load(JsonSerializerSettings settings, string serializedData)
     {
         base.Load(settings, serializedData);
