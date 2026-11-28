@@ -19,8 +19,8 @@ jobs:
     name: 'Check for version change'
     runs-on: ubuntu-latest
     outputs:
-      version: ${{steps.newver.outputs.info}}
-      old-version: ${{steps.oldver.outputs.info}}
+      version: ${{steps.newver.outputs.version}}
+      old-version: ${{steps.oldver.outputs.version}}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -28,18 +28,16 @@ jobs:
           fetch-depth: 2
       - name: Get new version
         id: newver
-        uses: mavrosxristoforos/get-xml-info@cc0a00b30a53c3adf0ea2cbfd8314cea394fbbad
+        uses: bbonkr/get-version-action@050c4c0c91ed925d5736322939ab5c4a1078cca5
         with:
-          xml-file: ${{env.PROJ_FILE}}
-          xpath: '/Project/PropertyGroup/Version'
+          project: ${{env.PROJ_FILE}}
       - name: Checkout previous commit
         run: 'git checkout HEAD^'
       - name: Get old version
         id: oldver
-        uses: mavrosxristoforos/get-xml-info@cc0a00b30a53c3adf0ea2cbfd8314cea394fbbad
+        uses: bbonkr/get-version-action@050c4c0c91ed925d5736322939ab5c4a1078cca5
         with:
-          xml-file: ${{env.PROJ_FILE}}
-          xpath: '/Project/PropertyGroup/Version'
+          project: ${{env.PROJ_FILE}}
   build:
     name: 'Build and test plugin'
     runs-on: windows-latest
