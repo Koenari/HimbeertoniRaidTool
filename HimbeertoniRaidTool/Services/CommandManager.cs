@@ -170,7 +170,8 @@ public class CommandManager
     {
         foreach (string command in _dalamudRegisteredCommands)
         {
-            _logger.Error("Command \"{Command}\" was not removed by module unload", command);
+            if (!command.Equals("/hrt"))
+                _logger.Error("Command \"{Command}\" was not removed by module unload", command);
             _dalamudCommandManager.RemoveHandler(command);
         }
         _dalamudRegisteredCommands.Clear();
